@@ -1,0 +1,32 @@
+﻿
+> pos-coffee@0.1.0 dev
+> next dev --webpack
+
+node.exe : โ  Port 3000 is in use by process 7972, using available port 3001 instead.
+At C:\Program Files\nodejs\npm.ps1:30 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (โ  Port 3000 i...t 3001 instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+โ–ฒ Next.js 16.2.9 (webpack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.1.49:3001
+โ“ Ready in 996ms
+โ  Attempted to load @next/swc-win32-x64-msvc, but an error occurred: \\?\C:\Users\AkradechNTC\desktop\เธซเธฅเธฑเธเธช
+เธนเธ•เธฃ AI Assisted Coding Fundamentals\POSopenCode\pos-coffee\node_modules\@next\swc-win32-x64-msvc\next-swc.win32-x
+64-msvc.node is not a valid Win32 application.
+\\?\C:\Users\AkradechNTC\desktop\เธซเธฅเธฑเธเธชเธนเธ•เธฃ AI Assisted Coding Fundamentals\POSopenCode\pos-coffee\node_m
+odules\@next\swc-win32-x64-msvc\next-swc.win32-x64-msvc.node
+โ  Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\AkradechNTC\package-lock.json as the root direct
+ory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles
+ if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\AkradechNTC\desktop\เธซเธฅเธฑเธเธชเธนเธ•เธฃ AI Assisted Coding Fundamentals\POSopenCode\pos-coffee\packa
+ge-lock.json
+
+  Skipping creating a lockfile at C:\Users\AkradechNTC\desktop\เธซเธฅเธฑเธเธชเธนเธ•เธฃ AI Assisted Coding Fundamentals\POSopenCode\pos-coffee\.next\dev\lock because we're using WASM bindings
+
