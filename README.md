@@ -192,3 +192,4 @@ pos-coffee/
 - **Database**: Turso (SQLite on Cloud) ผ่าน @libsql/client
 - **Deploy**: Vercel
 - **Language**: TypeScript
+"# coffee-pos" 
