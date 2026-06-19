@@ -13,16 +13,14 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const { items, total_amount, payment_amount, change_amount } = body;
-
-  if (!items || items.length === 0) {
-    return NextResponse.json({ error: "ไม่มีรายการในตะกร้า" }, { status: 400 });
-  }
-
-  await db.execute("BEGIN");
-
   try {
+    const body = await request.json();
+    const { items, total_amount, payment_amount, change_amount } = body;
+
+    if (!items || items.length === 0) {
+      return NextResponse.json({ error: "ไม่มีรายการในตะกร้า" }, { status: 400 });
+    }
+
     const saleResult = await db.execute({
       sql: "INSERT INTO sales (total_amount, payment_amount, change_amount) VALUES (?, ?, ?)",
       args: [total_amount, payment_amount, change_amount],
@@ -45,8 +43,6 @@ export async function POST(request: Request) {
       });
     }
 
-    await db.execute("COMMIT");
-
     const sale = await db.execute({
       sql: "SELECT * FROM sales WHERE id = ?",
       args: [saleId],
@@ -59,7 +55,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ sale: sale.rows[0], items: saleItems.rows }, { status: 201 });
   } catch (error) {
-    await db.execute("ROLLBACK");
-    throw error;
+    console.error("Sales POST error:", error);
+    return NextResponse.json(
+      { error: "เกิดข้อผิดพลาดในการบันทึกการขาย" },
+      { status: 500 }
+    );
   }
 }

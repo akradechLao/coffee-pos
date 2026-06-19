@@ -112,13 +112,17 @@ export default function SalePage() {
         }),
       });
 
+      const data = await res.json();
+
       if (res.ok) {
-        const data = await res.json();
         setReceipt({ sale: data.sale, items: data.items });
         setShowPayment(false);
+      } else {
+        alert(data.error || "เกิดข้อผิดพลาดในการบันทึกการขาย");
       }
-    } catch {
-      console.error("Failed to save sale");
+    } catch (error) {
+      console.error("Failed to save sale:", error);
+      alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 
