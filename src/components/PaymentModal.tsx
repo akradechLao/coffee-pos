@@ -43,12 +43,12 @@ export default function PaymentModal({
           </label>
           <input
             type="number"
+            inputMode="decimal"
             value={paymentAmount}
             onChange={(e) => setPaymentAmount(e.target.value)}
             placeholder="0.00"
             min="0"
             step="0.5"
-            autoFocus
           />
         </div>
 
@@ -56,6 +56,7 @@ export default function PaymentModal({
           {quickAmounts.map((amt) => (
             <button
               key={amt}
+              type="button"
               onClick={() => setPaymentAmount(amt.toString())}
               className="btn-secondary flex-1 text-sm"
             >
@@ -84,10 +85,11 @@ export default function PaymentModal({
         )}
 
         <div className="flex gap-3">
-          <button onClick={onCancel} className="btn-secondary flex-1">
+          <button type="button" onClick={onCancel} className="btn-secondary flex-1">
             ยกเลิก
           </button>
           <button
+            type="button"
             onClick={() => onConfirm(amount)}
             disabled={!isValid}
             className="btn-primary flex-1 disabled:opacity-50 disabled:cursor-not-allowed"
